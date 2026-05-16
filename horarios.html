@@ -1,0 +1,63 @@
+@'
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Exemplo do Professor - Sincronização Distribuída</title>
+    <style>
+        body { font-family: Arial; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); padding: 20px; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        .card { background: white; border-radius: 15px; padding: 25px; margin-bottom: 20px; }
+        .card h2 { color: #1e3c72; border-bottom: 2px solid #1e3c72; padding-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; text-align: center; border-bottom: 1px solid #ddd; }
+        th { background: #1e3c72; color: white; }
+        .highlight { background: #d4edda; font-weight: bold; }
+        .ordem-container { display: flex; gap: 20px; justify-content: center; margin-top: 20px; }
+        .ordem-card { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; padding: 20px; border-radius: 15px; text-align: center; min-width: 150px; }
+        .ordem-numero { font-size: 2em; font-weight: bold; }
+        .dica { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin-top: 20px; }
+        .btn { background: #1e3c72; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <h2>📊 Dados do Problema</h2>
+        <table><tr><th>Componente</th><th>Horário Local</th><th>Diferença</th></tr>
+        <tr><td>🖥️ Servidor</td><td>10:00</td><td>0</td></tr>
+        <tr><td>👤 Cliente 1</td><td>10:30</td><td>+30 min</td></tr>
+        <tr><td>👤 Cliente 2</td><td>11:10</td><td>+70 min</td></tr>
+        <tr><td>👤 Cliente 3</td><td>21:00</td><td>+660 min</td></tr>
+        </table>
+    </div>
+    <div class="card">
+        <h2>📨 Envio das Mensagens</h2>
+        <table><tr><th>Processo</th><th>Horário Envio (local)</th></tr>
+        <tr><td>Cliente 1</td><td>10:50</td></tr>
+        <tr><td>Cliente 2</td><td>11:20</td></tr>
+        <tr><td>Cliente 3</td><td>22:40</td></tr>
+        </table>
+    </div>
+    <div class="card">
+        <h2>🔧 Sincronização</h2>
+        <table><tr><th>Processo</th><th>Envio Local</th><th>Ajuste</th><th>Horário REAL</th></tr>
+        <tr><td>Cliente 1</td><td>10:50</td><td>-30 min</td><td>10:20</td></tr>
+        <tr class="highlight"><td>Cliente 2</td><td>11:20</td><td>-70 min</td><td>10:10</td></tr>
+        <tr><td>Cliente 3</td><td>22:40</td><td>-660 min</td><td>11:40</td></tr>
+        </table>
+    </div>
+    <div class="card">
+        <h2>🎯 ORDEM CORRETA</h2>
+        <div class="ordem-container">
+            <div class="ordem-card"><div class="ordem-numero">1º</div><div>Cliente 2</div><div>10:10</div></div>
+            <div class="ordem-card"><div class="ordem-numero">2º</div><div>Cliente 1</div><div>10:20</div></div>
+            <div class="ordem-card"><div class="ordem-numero">3º</div><div>Cliente 3</div><div>11:40</div></div>
+        </div>
+        <div class="dica">✅ O Cliente 2 enviou PRIMEIRO (10:10), mesmo com relógio marcando 11:20!</div>
+        <button class="btn" onclick="alert('Cliente 2 foi o primeiro! Pois 10:10 < 10:20 < 11:40')">📖 Explicar</button>
+    </div>
+</div>
+</body>
+</html>
+'@ | Out-File -FilePath professor_exemplo.html -Encoding UTF8
